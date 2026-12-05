@@ -1,0 +1,13 @@
+NOURISHIQ - QUICK START
+
+1. Extract nourishiq-website.zip.
+2. Open the extracted 'nourishiq' folder.
+3. On Windows, double-click start.bat.
+   On macOS/Linux, open a terminal in this folder and run: python3 app.py
+   You can also run: python app.py
+4. Open this address in Chrome or Edge: http://127.0.0.1:5000
+5. Fill the planner and click 'Generate my recommendation'.
+6. To stop the server, return to the terminal window and press Ctrl+C.
+
+No pip installation, API key, or internet connection is required for the
+backend. An internet connection is only used for optional Google Fonts.

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#28583f">
+  <meta name="description" content="NourishIQ creates explainable meal recommendations using a Bayesian Belief Network and a nutrition knowledge base.">
+  <title>NourishIQ | Intelligent Diet Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script defer src="{{ url_for('static', filename='js/app.js') }}"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="NourishIQ home">
+      <span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M24.8 5.2C14.1 5.5 7.1 9.2 7.1 17.2c0 4.2 3.1 7.1 7 7.1 8.2 0 10.4-9.7 10.7-19.1Z"/><path d="M5.8 25.7c3.6-6.1 8.2-10.4 14.9-14.8"/></svg></span>
+      <span>Nourish<span class="brand-light">IQ</span></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span></button>
+    <nav class="main-nav" id="mainNav">
+      <a href="#home">Home</a>
+      <a href="#how-it-works">How it works</a>
+      <a href="#planner">Build a plan</a>
+      <a href="#food-library">Food library</a>
+    </nav>
+    <a class="nav-cta" href="#planner">Start my plan <span>↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> SMARTER FOOD CHOICES, MADE PERSONAL</div>
+        <h1>Eat well.<br><em>Feel</em> well.</h1>
+        <p class="hero-lede">A thoughtful diet recommendation system powered by Bayesian reasoning, nutrition knowledge and the foods you love.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#planner">Create my food plan <span>→</span></a>
+          <a class="text-link" href="#how-it-works">Explore how it works <span>↓</span></a>
+        </div>
+        <div class="hero-proof"><div class="avatar-stack"><i>✦</i><i>◒</i><i>✿</i></div><span><strong>Explainable by design</strong><br>See why each meal is recommended.</span></div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-image-wrap"><img src="{{ url_for('static', filename='img/hero-bowl.svg') }}" alt="Illustration of a balanced bowl with greens, grains, chickpeas and tomatoes"></div>
+        <div class="floating-note note-top"><span class="note-icon">✳</span><span><strong>Made for you</strong><small>Preference-aware plans</small></span></div>
+        <div class="floating-note note-bottom"><span class="note-icon note-icon-gold">⌁</span><span><strong>AI + nutrition logic</strong><small>Clear, traceable reasoning</small></span></div>
+        <span class="hero-spark spark-one">✳</span><span class="hero-spark spark-two">✦</span>
+      </div>
+      <div class="hero-bottomline"><span>GOOD FOOD. GOOD ENERGY. GOOD EVERY DAY.</span><span>SCROLL TO DISCOVER ↓</span></div>
+    </section>
+
+    <section class="value-strip" aria-label="NourishIQ features">
+      <div class="value-item"><span class="value-icon">⌘</span><span><strong>Personalised</strong><small>Built from your profile</small></span></div>
+      <div class="value-item"><span class="value-icon">◉</span><span><strong>Explainable AI</strong><small>Understand every choice</small></span></div>
+      <div class="value-item"><span class="value-icon">♡</span><span><strong>Food-aware</strong><small>Diet and allergen filters</small></span></div>
+      <div class="value-item"><span class="value-icon">↗</span><span><strong>Always practical</strong><small>Recipes you can make</small></span></div>
+    </section>
+
+    <section class="intro-section section-pad" id="how-it-works">
+      <div class="section-heading centered">
+        <div class="eyebrow">A LITTLE SCIENCE. A LOT OF CARE.</div>
+        <h2>Nutrition choices,<br><em>with a reason.</em></h2>
+        <p>NourishIQ combines an expert-system approach with a curated food knowledge base to turn your answers into a practical meal plan.</p>
+      </div>
+      <div class="steps-grid">
+        <article class="step-card"><div class="step-number">01</div><div class="step-art art-profile"><span>◌</span><i>＋</i></div><h3>Tell us about you</h3><p>Share your goal, activity level, food preference and any ingredients you need to avoid.</p></article>
+        <article class="step-card"><div class="step-number">02</div><div class="step-art art-brain"><span>◎</span><i>✧</i></div><h3>Bayesian reasoning</h3><p>The network updates its probability beliefs and identifies the meal pattern that best fits your evidence.</p></article>
+        <article class="step-card"><div class="step-number">03</div><div class="step-art art-meal"><span>♧</span><i>✓</i></div><h3>Your meal ideas</h3><p>Recipes are filtered and ranked using nutrition values, your preferences and the system's reasoning.</p></article>
+      </div>
+    </section>
+
+    <section class="planner-section section-pad" id="planner">
+      <div class="planner-heading">
+        <div><div class="eyebrow">YOUR NEXT STEP STARTS HERE</div><h2>Build your <em>food plan.</em></h2><p>A few details help the expert system create a more relevant starting point.</p></div>
+        <div class="planner-badge"><span>✦</span><div><strong>About 2 minutes</strong><small>Simple profile · Clear result</small></div></div>
+      </div>
+      <div class="planner-layout">
+        <form id="plannerForm" class="planner-form" novalidate>
+          <div class="form-progress"><span class="progress-step active"><i>1</i> Your profile</span><span class="progress-line"></span><span class="progress-step"><i>2</i> Your preferences</span><span class="progress-line"></span><span class="progress-step"><i>3</i> Your plan</span></div>
+          <div class="form-section-title"><span class="form-icon">◉</span><div><h3>Let's get to know you</h3><p>Used only to estimate general energy needs.</p></div></div>
+          <div class="form-grid three-col">
+            <label class="field"><span>Age <b>*</b></span><div class="input-with-unit"><input name="age" type="number" min="18" max="85" placeholder="24" required><small>years</small></div></label>
+            <label class="field"><span>Height <b>*</b></span><div class="input-with-unit"><input name="height_cm" type="number" min="130" max="220" step="0.1" placeholder="165" required><small>cm</small></div></label>
+            <label class="field"><span>Weight <b>*</b></span><div class="input-with-unit"><input name="weight_kg" type="number" min="35" max="250" step="0.1" placeholder="60" required><small>kg</small></div></label>
+          </div>
+          <div class="form-grid two-col">
+            <label class="field"><span>Sex for energy estimate <b>*</b></span><select name="sex" required><option value="female">Female</option><option value="male">Male</option><option value="unspecified">Prefer not to specify / other</option></select></label>
+            <label class="field"><span>Daily activity <b>*</b></span><select name="activity" required><option value="sedentary">Mostly sitting</option><option value="light">Light activity (1–3 days/week)</option><option value="moderate" selected>Moderate activity (3–5 days/week)</option><option value="very_active">Very active (6–7 days/week)</option></select></label>
+          </div>
+          <div class="form-divider"></div>
+          <div class="form-section-title"><span class="form-icon">✳</span><div><h3>What are you working towards?</h3><p>Choose the goal that feels closest to you.</p></div></div>
+          <div class="choice-grid goal-grid">
+            <label class="choice-card"><input type="radio" name="goal" value="weight_balance" checked><span class="choice-emoji">⚖</span><strong>Weight balance</strong><small>Support gradual, sustainable habits</small></label>
+            <label class="choice-card"><input type="radio" name="goal" value="muscle_gain"><span class="choice-emoji">✦</span><strong>Build strength</strong><small>Support training and recovery</small></label>
+            <label class="choice-card"><input type="radio" name="goal" value="maintain_energy"><span class="choice-emoji">☀</span><strong>Everyday energy</strong><small>Maintain a balanced routine</small></label>
+            <label class="choice-card"><input type="radio" name="goal" value="heart_health"><span class="choice-emoji">♡</span><strong>Heart-smart habits</strong><small>Explore balanced food choices</small></label>
+          </div>
+          <div class="form-grid two-col field-row">
+            <label class="field"><span>Food preference <b>*</b></span><select name="diet"><option value="omnivore">I eat everything</option><option value="vegetarian">Vegetarian</option><option value="vegan">Vegan</option></select></label>
+            <label class="field"><span>Additional food focus</span><select name="health_focus"><option value="none">No additional focus</option><option value="blood_sugar">Blood-sugar-aware choices</option><option value="blood_pressure">Lower-sodium choices</option><option value="cholesterol">Fibre-forward choices</option></select><small class="field-hint">Optional. This changes general food-ranking preferences, not medical treatment.</small></label>
+          </div>
+          <div class="form-divider"></div>
+          <div class="form-grid two-col align-start">
+            <fieldset class="field check-field"><legend>Ingredients to avoid</legend><p class="field-hint">Select any allergens or ingredients you do not want included.</p><div class="check-grid">
+              <label><input type="checkbox" name="allergies" value="dairy"><span>Dairy</span></label>
+              <label><input type="checkbox" name="allergies" value="gluten"><span>Gluten</span></label>
+              <label><input type="checkbox" name="allergies" value="soy"><span>Soy</span></label>
+              <label><input type="checkbox" name="allergies" value="peanuts"><span>Peanuts</span></label>
+              <label><input type="checkbox" name="allergies" value="nuts"><span>Tree nuts</span></label>
+              <label><input type="checkbox" name="allergies" value="sesame"><span>Sesame</span></label>
+              <label><input type="checkbox" name="allergies" value="eggs"><span>Eggs</span></label>
+              <label><input type="checkbox" name="allergies" value="fish"><span>Fish</span></label>
+            </div></fieldset>
+            <label class="field"><span>How many servings?</span><select name="servings"><option value="1">1 person</option><option value="2">2 people</option><option value="3">3 people</option><option value="4">4 people</option><option value="5">5 people</option><option value="6">6 people</option></select><small class="field-hint">Nutrition values are shown per serving.</small><div class="privacy-note"><span>♧</span><p>Your profile is stored locally in this demo so you can revisit recent plans. Avoid entering personally identifying details.</p></div></label>
+          </div>
+          <div class="form-error" id="formError" role="alert" aria-live="polite"></div>
+          <button class="button button-primary generate-button" type="submit"><span class="button-label">Generate my recommendation</span><span class="button-arrow">→</span><span class="button-spinner" aria-hidden="true"></span></button>
+          <p class="form-footnote">By continuing, you understand this is an educational tool, not medical advice.</p>
+        </form>
+        <aside class="planner-aside">
+          <div class="aside-card aside-green"><div class="aside-leaf">✿</div><div class="eyebrow">THE NOURISHIQ APPROACH</div><h3>Good plans are<br>built on <em>good context.</em></h3><p>We combine your preferences with transparent probability-based reasoning. No black box, no paid AI key.</p><div class="aside-stat-row"><div><strong>6</strong><small>network variables</small></div><div><strong>20+</strong><small>recipe ideas</small></div></div></div>
+          <div class="aside-card aside-light"><span class="aside-small-icon">⌁</span><div><strong>Every recommendation has a reason.</strong><p>Explore the inferred meal pattern and probability scores after you generate a plan.</p></div></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="results-section section-pad" id="resultsSection" hidden>
+      <div class="results-header"><div><div class="eyebrow">YOUR PERSONAL STARTING POINT</div><h2>Your nourishment <em>snapshot.</em></h2><p id="resultSubtitle">A plan shaped around your profile.</p></div><button class="button button-outline" id="printPlan" type="button">Print plan <span>↗</span></button></div>
+      <div class="metric-grid" id="metricGrid"></div>
+      <div class="result-note" id="focusNote"></div>
+      <div class="meal-heading"><div><div class="eyebrow">FROM YOUR FOOD KNOWLEDGE BASE</div><h3>Meal ideas to <em>try.</em></h3></div><span class="per-person-label">Nutrition per serving</span></div>
+      <div class="meal-grid" id="mealGrid"></div>
+      <div class="reasoning-panel">
+        <div class="reasoning-top"><div><div class="eyebrow">INSIDE THE EXPERT SYSTEM</div><h3>How the network <em>reasoned.</em></h3><p>Posterior probabilities after observing your selected evidence.</p></div><span class="network-pill"><i></i> Bayesian Belief Network</span></div>
+        <div class="reasoning-body"><div class="network-visual" id="networkVisual"></div><div class="probability-block"><div class="probability-title"><strong>Meal-pattern probabilities</strong><small>Posterior probability</small></div><div id="probabilityBars"></div><div class="inference-caption" id="inferenceCaption"></div></div></div>
+      </div>
+      <div class="result-disclaimer" id="resultDisclaimer"></div>
+      <div class="results-actions"><button class="button button-primary" id="newPlan" type="button">Create another plan <span>↗</span></button><a class="text-link" href="#food-library">Explore the food library ↓</a></div>
+    </section>
+
+    <section class="library-section section-pad" id="food-library">
+      <div class="library-heading"><div><div class="eyebrow">A SMALL LIBRARY OF GOOD THINGS</div><h2>Real food. <em>Simple ideas.</em></h2><p>Browse the sample recipes available to the recommendation engine.</p></div><div class="library-search"><span>⌕</span><input id="foodSearch" type="search" placeholder="Search ingredients or meals..." aria-label="Search recipes"></div></div>
+      <div class="filter-row" id="foodFilters"><button class="filter-chip active" data-category="all">All recipes</button><button class="filter-chip" data-category="breakfast">Breakfast</button><button class="filter-chip" data-category="lunch">Lunch</button><button class="filter-chip" data-category="dinner">Dinner</button><button class="filter-chip" data-category="snack">Snacks</button></div>
+      <div class="food-grid" id="foodGrid"><div class="loading-state">Loading the food library…</div></div>
+    </section>
+
+    <section class="history-section section-pad" id="historySection">
+      <div class="history-heading"><div><div class="eyebrow">YOUR RECENT EXPLORATIONS</div><h2>Plans you've <em>created.</em></h2></div><button class="text-button" id="clearHistory" type="button">Clear history</button></div>
+      <div class="history-list" id="historyList"><p class="empty-history">Your recent plans will appear here after you generate one.</p></div>
+    </section>
+
+    <section class="closing-cta">
+      <div class="closing-orbit orbit-a"></div><div class="closing-orbit orbit-b"></div>
+      <div class="eyebrow">SMALL STEPS, BETTER ROUTINES</div><h2>Make your next meal<br><em>a thoughtful one.</em></h2><a class="button button-cream" href="#planner">Build my plan <span>→</span></a>
+    </section>
+  </main>
+
+  <footer class="site-footer"><a class="brand footer-brand" href="#home"><span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M24.8 5.2C14.1 5.5 7.1 9.2 7.1 17.2c0 4.2 3.1 7.1 7 7.1 8.2 0 10.4-9.7 10.7-19.1Z"/><path d="M5.8 25.7c3.6-6.1 8.2-10.4 14.9-14.8"/></svg></span><span>Nourish<span class="brand-light">IQ</span></span></a><p>Thoughtful food choices, powered by explainable AI.</p><span class="footer-copy">© <span id="yearNow"></span> NourishIQ · Academic project demo</span></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
